@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 📃 Build Lunaris AOSP
-    url: https://github.com/Lunaris-AOSP/android/
-    about: See Lunaris AOSP build documentation
+  - name: 📃 Build Yugen AOSP
+    url: https://github.com/Yugen-AOSP-Staging/platform_manifest
+    about: See Yugen AOSP build documentation
   - name: 🗨 Telegram
-    url: https://t.me/lunaris_hub
+    url: https://t.me/Project_Yugen
     about: Join the rom chat on Telegram
