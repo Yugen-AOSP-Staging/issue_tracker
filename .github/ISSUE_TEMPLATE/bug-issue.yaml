@@ -1,5 +1,5 @@
 name: "🐞 Bug Report"
-description: Report a bug or unexpected behavior in Lunaris AOSP
+description: Report a bug or unexpected behavior in YUGEN AOSP.
 title: "[Bug]: "
 labels: ["bug", "needs-triage"]
 
@@ -7,112 +7,184 @@ body:
   - type: markdown
     attributes:
       value: |
-        # 🐞 Lunaris AOSP Bug Report
+        # 🐞 YUGEN AOSP Bug Report
 
-        Thank you for helping improve **Lunaris AOSP**.
+        Thank you for helping improve **YUGEN AOSP**.
 
-        Before opening a new issue:
+        **YUGEN AOSP** is an independent, pure AOSP-based Android 17 QPR2 project, featuring a user experience heavily inspired by **Nothing OS 5.0**.
 
-        - Search existing issues to make sure your bug hasn't already been reported.
-        - Reproduce the issue on the latest official build.
-        - Attach logs whenever possible. Reports without logs may be difficult to investigate.
-        - Device-specific issues are only supported for officially maintained devices.
+        *One foundation. Countless possibilities.*
+
+        Before submitting an issue, please make sure:
+
+        - Search existing issues to avoid duplicate reports.
+        - Reproduce the issue on the latest available YUGEN AOSP build.
+        - Provide relevant logs and diagnostic information.
+        - Device-specific issues must be reported on officially supported devices.
+        - Clearly disclose root access, modules, custom kernels, and other system modifications.
+        - UI-related issues should include screenshots or screen recordings whenever possible.
+        - Issues caused by third-party modifications may not be considered ROM bugs.
 
   - type: dropdown
+    id: category
     attributes:
-      label: Bug category
-      description: Select the category that best matches the issue.
+      label: Bug Category
+      description: Select the category that best describes the issue.
       options:
-        - User Interface (UI)
-        - Feature not working
+        - System UI / Nothing OS-inspired Interface
+        - AOSP Framework
+        - System Applications
+        - Features
         - Performance
-        - Battery
-        - System crash / Bootloop
-        - Source code
+        - Battery / Power Management
+        - Connectivity (Wi-Fi / Bluetooth / Mobile Data)
+        - Camera / Media
+        - Audio
+        - Display / Graphics
+        - Boot / Installation / Recovery
+        - Device-specific Issues
+        - Source Code
         - Other
     validations:
       required: true
 
   - type: textarea
+    id: device
     attributes:
-      label: Device
-      description: |
-        Enter your device name and codename.
+      label: Device Information
+      description: Provide your device name and codename.
+      placeholder: |
+        Device: CMF Phone 1
+        Codename: Tetris
+    validations:
+      required: true
 
-        Example:
-        Pixel 8 Pro (husky)
+  - type: input
+    id: rom_version
+    attributes:
+      label: YUGEN AOSP Version
+      description: Enter the exact ROM version.
+      placeholder: "Example: Reimei v1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: build_date
+    attributes:
+      label: Build Date
+      description: Enter the date of your installed build.
+      placeholder: "YYYY-MM-DD"
     validations:
       required: true
 
   - type: dropdown
+    id: build_type
     attributes:
-      label: Android version
+      label: Build Type
+      description: Select the type of build you are using.
       options:
-        - Android 16
-        - Android 17
+        - Official
+        - Unofficial
+    validations:
+      required: true
+
+  - type: input
+    id: fingerprint
+    attributes:
+      label: Build Fingerprint
+      description: Provide your complete Android build fingerprint.
+      placeholder: "Paste build fingerprint here."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: root_status
+    attributes:
+      label: Root Status
+      description: Are you using root access?
+      options:
+        - Not rooted
+        - Magisk
+        - KernelSU
+        - APatch
+        - Other
     validations:
       required: true
 
   - type: textarea
+    id: description
     attributes:
-      label: Lunaris AOSP version
-      description: |
-        Enter the exact build version or build date.
-
-        Example:
-        v3.12
-        2026-07-05
+      label: Bug Description
+      description: Clearly explain the issue, including what happened and what you expected.
+      placeholder: |
+        Describe the problem:
+        Expected behavior:
+        Actual behavior:
     validations:
       required: true
 
   - type: textarea
+    id: reproduction
     attributes:
-      label: Bug description
-      description: Clearly describe what is happening and what you expected instead.
-    validations:
-      required: true
-
-  - type: textarea
-    attributes:
-      label: Steps to reproduce
+      label: Steps to Reproduce
       description: Provide clear steps so the issue can be reproduced.
       placeholder: |
-        1. Open Settings
+        1. Open Settings.
         2. Navigate to...
         3. Tap...
-        4. Observe the issue
+        4. Observe the issue.
     validations:
       required: true
 
   - type: textarea
+    id: logs
     attributes:
-      label: Expected behavior
-      description: What should have happened?
-    validations:
-      required: true
-
-  - type: textarea
-    attributes:
-      label: Relevant logs
+      label: Relevant Logs
       description: |
-        Attach logcat, kernel logs, recovery logs, or build logs if applicable.
+        Attach relevant diagnostic logs whenever possible.
 
-        The content will automatically be formatted as code.
+        Recommended:
+        - Logcat
+        - Kernel logs (dmesg)
+        - Recovery logs
+        - Build logs (for source-related issues)
+
+        Reports without sufficient logs may be difficult to investigate.
       render: shell
     validations:
       required: true
 
   - type: textarea
+    id: screenshots
     attributes:
-      label: Screenshots or screen recordings
-      description: Upload screenshots or videos that demonstrate the issue.
+      label: Screenshots / Screen Recordings
+      description: Upload screenshots or screen recordings demonstrating the issue.
       placeholder: Drag and drop files here.
     validations:
       required: false
 
   - type: textarea
+    id: modifications
     attributes:
-      label: Additional information
+      label: Additional Modifications
+      description: |
+        Mention any modifications that could affect system behavior.
+
+        Examples:
+        - Magisk modules
+        - Custom kernel
+        - LSPosed modules
+        - Custom recovery
+        - System modifications
+      placeholder: |
+        None / List your modifications here.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Information
       description: Include anything else that may help reproduce or diagnose the issue.
     validations:
       required: false
@@ -120,23 +192,26 @@ body:
   - type: checkboxes
     id: acknowledgements
     attributes:
-      label: Checklist
-      description: Please confirm the following before submitting.
+      label: Submission Checklist
+      description: Please confirm the following before submitting your report.
       options:
-        - label: I am using the latest official Lunaris AOSP build available for my device.
+        - label: I am using the latest available YUGEN AOSP build for my device.
           required: true
 
-        - label: My device is officially supported by Lunaris AOSP.
+        - label: My device is officially supported by YUGEN AOSP.
           required: true
 
-        - label: I have searched existing issues and confirmed this has not already been reported.
+        - label: I have searched existing issues and confirmed this is not a duplicate.
           required: true
 
-        - label: I can reproduce this issue consistently.
+        - label: I can consistently reproduce this issue.
           required: true
 
-        - label: I have included all requested information, including logs whenever possible.
+        - label: I have provided relevant logs and all required information.
           required: true
 
-        - label: I understand that incomplete reports may be closed without further investigation.
+        - label: I have disclosed my root status and any system modifications.
+          required: true
+
+        - label: I understand that incomplete, duplicate, or invalid reports may be closed without further investigation.
           required: true
