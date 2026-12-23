@@ -1,3 +1,3 @@
 
 ## Submit new issue ##
-In order to submit new issue, [click me](https://github.com/Lunaris-AOSP/issue_tracker/issues/new/choose)
+In order to submit new issue, [click me](https://github.com/Yugen-AOSP-Staging/issue_tracker/issues/new/choose)
